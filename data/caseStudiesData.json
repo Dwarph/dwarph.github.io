@@ -1,5 +1,12 @@
 [
     {
+        "key": "fitxr-mobile",
+        "title": "FitXR, Minus the Headset",
+        "description": "Taking a VR fitness app mobile-only",
+        "company": "FitXR // 2026",
+        "locked": true
+    },
+    {
         "key": "early-user-experience",
         "title": "Early User Experience",
         "description": "Hitting key metrics through user centred design",

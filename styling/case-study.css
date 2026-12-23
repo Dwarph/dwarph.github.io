@@ -904,3 +904,48 @@
     }
 }
 
+
+/* Password gate for private case studies (js/caseStudyLock.js) */
+.cs-lock {
+    max-width: 440px;
+}
+
+.cs-lock__label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-ui);
+}
+
+.cs-lock__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.cs-lock__input {
+    flex: 1 1 200px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    /* 16px minimum stops browsers zooming in on focus. */
+    font: inherit;
+    font-size: max(16px, var(--fs-ui));
+    color: var(--text-color);
+    background: #fff;
+    border: 2px solid var(--text-color);
+    border-radius: 8px;
+}
+
+.cs-lock__button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.case-study-section .case-study-content .cs-lock__error {
+    min-height: 1.5em;
+    margin-top: var(--spacing-sm);
+    font-weight: 700;
+    font-size: var(--fs-ui);
+}

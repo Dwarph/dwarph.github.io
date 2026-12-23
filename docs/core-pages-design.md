@@ -88,5 +88,6 @@ This document captures the conventions embodied in the current implementation so
 
 1. **Homepage**: Edit `data/homepageData.json` (and assets under `images/` as referenced).
 2. **New case study**: Add an entry to `caseStudiesData.json`, add `<key>.md` under `data/casestudies/`, copy a case study HTML shell from an existing page, adjust meta/JSON-LD/title in the shell, and link from homepage work data via `link` or `key`.
+3. **Password-protected case study**: Keep the markdown and media in `private/casestudies/<key>/` (gitignored, so back it up elsewhere), referencing media as `./file.png`. Run `CASE_STUDY_PASSWORD='…' node scripts/encrypt-case-study.mjs <key>` and commit only `data/casestudies/locked/<key>/`. Set `"locked": true` in `caseStudiesData.json`, copy `fitxr-mobile.html` as the shell, and keep sensitive details out of the title, description and card image, which are public. This repo is public and old versions stay in git history, so changing the password doesn't protect copies already published.
 
 Keeping new UI inside these patterns (shared header, tokens, section width, link iconography, and data-driven copy) preserves a coherent portfolio experience across homepage and case studies.

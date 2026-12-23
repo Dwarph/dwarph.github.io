@@ -10,3 +10,7 @@ Thumbs.db
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 graft/
+
+# Plaintext of password-protected case studies. This repo is public: only the
+# encrypted output in data/casestudies/locked/ is ever committed.
+/private/

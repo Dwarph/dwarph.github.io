@@ -401,6 +401,61 @@ function renderCaseStudyNotFound() {
     return html;
 }
 
+function showCaseStudy(container, caseStudy, contentHtml) {
+    container.removeAttribute('aria-busy');
+    document.title = 'Pip Turner - ' + caseStudy.title;
+    var html = renderBreadcrumb(caseStudy.title);
+    html += contentHtml;
+    if (typeof window.renderReturnHomeLink === 'function') {
+        html += window.renderReturnHomeLink();
+    }
+    container.innerHTML = html;
+    initCaseStudyBoxouts(container);
+    initCaseStudyMediaLayout(container);
+    initCaseStudyContentImages(container);
+    initCaseStudyVideos(container);
+    initCaseStudyImageLightbox(container);
+    if (typeof window.initCaseStudyCompare === 'function') {
+        window.initCaseStudyCompare(container);
+    }
+}
+
+// Private case studies: encrypted in the repo, decrypted here (js/caseStudyLock.js).
+function loadLockedCaseStudy(container, caseStudy) {
+    window.fetchJsonWithRetry(
+        'data/casestudies/locked/' + caseStudy.key + '/index.json',
+        function (lock) {
+            container.removeAttribute('aria-busy');
+            window.showCaseStudyLock(
+                container,
+                caseStudy,
+                lock,
+                function (formHtml) {
+                    return (
+                        renderBreadcrumb(caseStudy.title) +
+                        '<section class="homepage-section case-study-section" id="case-study-content">' +
+                        '<h1 class="case-study-page-title">' + caseStudy.title + '</h1>' +
+                        '<p class="case-study-page-company">' + caseStudy.company + '</p>' +
+                        '<div class="case-study-content">' + formHtml + '</div>' +
+                        '</section>' +
+                        window.renderReturnHomeLink()
+                    );
+                },
+                function (content) {
+                    var html = renderCaseStudyContent(caseStudy, content.markdown);
+                    showCaseStudy(container, caseStudy, window.prepareLockedHtml(html, content));
+                    window.loadLockedMedia(container, caseStudy, content);
+                }
+            );
+        },
+        function () {
+            container.removeAttribute('aria-busy');
+            container.innerHTML = renderCaseStudyFetchError('case-study-retry');
+            document.getElementById('case-study-retry').addEventListener('click', loadCaseStudyPage);
+        }
+    );
+}
+
 function loadCaseStudyPage() {
     var pathParts = window.location.pathname.split('/');
     var fileName = pathParts[pathParts.length - 1];
@@ -437,25 +492,15 @@ function loadCaseStudyPage() {
                 return;
             }
 
+            if (caseStudy.locked) {
+                loadLockedCaseStudy(container, caseStudy);
+                return;
+            }
+
             window.fetchTextWithRetry(
                 'data/casestudies/' + caseStudyKey + '.md',
                 function (markdown) {
-                    container.removeAttribute('aria-busy');
-                    document.title = 'Pip Turner - ' + caseStudy.title;
-                    var html = renderBreadcrumb(caseStudy.title);
-                    html += renderCaseStudyContent(caseStudy, markdown);
-                    if (typeof window.renderReturnHomeLink === 'function') {
-                        html += window.renderReturnHomeLink();
-                    }
-                    container.innerHTML = html;
-                    initCaseStudyBoxouts(container);
-                    initCaseStudyMediaLayout(container);
-                    initCaseStudyContentImages(container);
-                    initCaseStudyVideos(container);
-                    initCaseStudyImageLightbox(container);
-                    if (typeof window.initCaseStudyCompare === 'function') {
-                        window.initCaseStudyCompare(container);
-                    }
+                    showCaseStudy(container, caseStudy, renderCaseStudyContent(caseStudy, markdown));
                 },
                 function () {
                     container.removeAttribute('aria-busy');

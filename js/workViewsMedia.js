@@ -37,7 +37,35 @@
         return '<img' + cls + key + ' src="' + esc(src) + '" alt="' + esc(media.alt) + '" loading="' + loading + '" decoding="async" />';
     }
 
-    // Videos only load and play while on screen.
+    var POSTER_FADE_MS = 350;
+
+    // Load a loop for the first time. A poster is often a later, more telling frame than the
+    // loop's first one, so the browser's own poster-to-video switch reads as a flicker. Hold
+    // a copy of the poster over the video and fade it out once a real frame is showing.
+    function startVideo(v, src) {
+        var poster = v.getAttribute('poster');
+        if (poster && v.parentNode) {
+            var img = document.createElement('img');
+            img.className = 'wv-poster';
+            img.alt = '';
+            img.decoding = 'sync';
+            if (v.dataset.fit) img.dataset.fit = v.dataset.fit;
+            img.src = poster;
+            // After the video: the card and view swaps read a frame's first img/video.
+            v.parentNode.insertBefore(img, v.nextSibling);
+            var fade = function () {
+                if (!img.complete || !img.naturalWidth || !img.animate) { img.remove(); return; }
+                var done = function () { img.remove(); };
+                img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: POSTER_FADE_MS, easing: 'ease-out', fill: 'forwards' })
+                    .finished.then(done, done);
+            };
+            if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(fade);
+            else v.addEventListener('playing', fade, { once: true });
+        }
+        v.src = src;
+    }
+
+    // Videos only load and play while on screen or about to be.
     var observer = null;
     function getObserver() {
         if (observer || !('IntersectionObserver' in window)) return observer;
@@ -45,14 +73,16 @@
             for (var i = 0; i < entries.length; i++) {
                 var v = entries[i].target;
                 if (entries[i].isIntersecting) {
-                    if (!v.getAttribute('src') && v.dataset.wvSrc) v.src = v.dataset.wvSrc;
+                    if (!v.getAttribute('src') && v.dataset.wvSrc) startVideo(v, v.dataset.wvSrc);
                     var p = v.play();
                     if (p && p.catch) p.catch(function () {});
                 } else if (!v.paused) {
                     v.pause();
                 }
             }
-        }, { rootMargin: '200px 0px' });
+            // Most of a screen ahead, so the poster-to-loop handover is over before a tile
+            // scrolls into view rather than flickering as it arrives.
+        }, { rootMargin: '75% 0px' });
         return observer;
     }
 
@@ -74,6 +104,7 @@
     window.WorkViewsMedia = {
         stillSrc: stillSrc,
         mediaHtml: mediaHtml,
+        startVideo: startVideo,
         observeVideos: observeVideos,
         unobserveVideos: unobserveVideos
     };

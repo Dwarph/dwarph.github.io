@@ -660,6 +660,21 @@ video[data-fit="contain"] {
     background: #fff;
 }
 
+/* A loop's poster, held over the video until it's playing, then faded out
+   (workViewsMedia.js startVideo). */
+:has(> .wv-poster) {
+    position: relative;
+}
+
+img.wv-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
 /* Shared link icons (homepage cards) */
 .link-icon {
     flex-shrink: 0;

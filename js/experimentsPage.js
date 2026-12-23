@@ -160,7 +160,7 @@
                 entries.forEach(function (e) {
                     var v = e.target;
                     if (e.isIntersecting) {
-                        if (!v.getAttribute('src')) v.src = v.dataset.src;
+                        if (!v.getAttribute('src')) window.WorkViewsMedia.startVideo(v, v.dataset.src);
                         var p = v.play();
                         if (p && p.catch) p.catch(function () {});
                     } else if (!v.paused) {

@@ -2,6 +2,18 @@
 
 Everything new since we first set sail.
 
+## Welcome Aboard (v0.20.0)
+30 December 2026
+
+- Added: Get Shipshape: a tour on first launch.
+- Changed: Quick Record has a new default shortcut for new users: Alt+Shift+R on Windows, ⌃⌘R on Mac.
+- Changed: The camera bubble's drop shadow starts turned off for new users.
+- Changed: Clearer words beside the recording shortcut in Settings, saying what it does and how to change it.
+- Fixed: The mouse pointer no longer flickers over buttons and sliders near the camera bubble on Windows.
+- Fixed: The camera bubble opens where you left it, whatever its size.
+- Fixed: Pressing your current recording shortcut while choosing a new one no longer opens Quick Record.
+- Fixed: The Quick Record bar's shadow is whole again, not cut off along the bottom.
+
 ## Smooth Sailing for Shared Takes (v0.19.1)
 17 November 2026
 

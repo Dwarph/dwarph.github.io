@@ -4,9 +4,9 @@
 
 ## Set Sail
 
-- [Set Sail](https://pipturner.co.uk/setsail/): a screen recorder for macOS and Windows with a webcam bubble you can throw, stretch and skim. No account, and recordings stay on your computer. In free beta.
-- [Set Sail for AI tools](https://pipturner.co.uk/setsail/llms.txt): what it does, common questions, and its pages, in plain text
-- [Set Sail changelog](https://pipturner.co.uk/setsail/changelog/changelog.md): every release, newest first, as Markdown
+- [Set Sail](https://setsail.video/): a screen recorder for macOS and Windows with a webcam bubble you can throw, stretch and skim. No account, and recordings stay on your computer. In free beta.
+- [Set Sail for AI tools](https://setsail.video/llms.txt): what it does, common questions, and its pages, in plain text
+- [Set Sail changelog](https://setsail.video/changelog/changelog.md): every release, newest first, as Markdown
 
 ## Case studies
 
